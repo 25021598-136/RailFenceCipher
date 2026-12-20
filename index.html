@@ -1,0 +1,72 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rail Fence Cipher — InfoSec Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Rail Fence Cipher</h1>
+      <p>Classical Transposition Cipher — Interactive Visualizer & Viva Guide</p>
+    </header>
+
+    <section class="card">
+      <h2>Encrypt / Decrypt</h2>
+      <label for="message">Message (Plaintext or Ciphertext)</label>
+      <textarea id="message" rows="3" placeholder="Type your message here... e.g., WEAREDISCOVEREDFLEEATONCE"></textarea>
+
+      <div class="controls">
+        <div>
+          <label for="rails">Number of Rails (Key)</label>
+          <input type="number" id="rails" min="2" max="10" value="3" />
+        </div>
+        <div class="btn-group">
+          <button id="encryptBtn" class="btn primary">Encrypt</button>
+          <button id="decryptBtn" class="btn secondary">Decrypt</button>
+          <button id="bruteBtn" class="btn warning">Brute Force Attack</button>
+        </div>
+      </div>
+
+      <div class="output-box">
+        <label>Result</label>
+        <div id="result" class="result-text">Your output will appear here...</div>
+      </div>
+
+      <div class="grid-section">
+        <h3>Zig-Zag Rail Pattern</h3>
+        <div id="grid" class="rail-grid"></div>
+      </div>
+    </section>
+
+    <section class="card" id="bruteSection" style="display: none;">
+      <h2>Brute Force Results (Keys 2 to 10)</h2>
+      <p class="muted">Since the key space is small, an attacker can easily try every possible rail count:</p>
+      <ul id="bruteList" class="brute-list"></ul>
+    </section>
+
+    <section class="card info-grid">
+      <div>
+        <h3>How It Works</h3>
+        <p>The plaintext is written diagonally downwards and upwards across a fixed number of imaginary "rails" (the key). The ciphertext is then read off row by row.</p>
+      </div>
+      <div>
+        <h3>Limitations</h3>
+        <p>Very small key space (usually 2 to length−1), preserves exact letter frequencies (does not substitute characters), and is trivial to break.</p>
+      </div>
+      <div>
+        <h3>Common Attacks</h3>
+        <p><strong>Brute Force</strong> (try all rail counts), <strong>Frequency Analysis</strong> (reveals it's a transposition), and <strong>Known-Plaintext Attacks</strong>.</p>
+      </div>
+      <div>
+        <h3>Countermeasures & Real-Life Use</h3>
+        <p>Combine with substitution ciphers (product ciphers) or use modern algorithms (AES, RSA). Today it is mainly used in education, puzzles, and basic obfuscation.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
